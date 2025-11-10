@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倍音シミュレーション</title>
+    <link rel="stylesheet" href="harmonics.css">
+</head>
+<body>
+    <h1>倍音シミュレーションアプリ</h1>
+    <div class="mode-selector">
+        <button id="acquisition-mode-btn" class="active">倍音獲得モード</button>
+        <button id="simulation-mode-btn">倍音シミュレーションモード</button>
+    </div>
+
+    <div class="transpose-controls card">
+        <h3>トランスポーズ (半音単位)</h3>
+        <div class="control-group">
+            <button id="transpose-down">-</button>
+            <span id="transpose-value">0</span>
+            <button id="transpose-up">+</button>
+        </div>
+    </div>
+
+    <div id="status-display">
+        <p>MIDIデバイスを接続してください...</p>
+    </div>
+    <div id="harmonic-profile-display">
+        <h2>獲得した倍音プロファイル</h2>
+        <pre id="profile-content">{}</pre>
+    </div>
+    <a href="index.html">ホームに戻る</a>
+    <script src="harmonics.js"></script>
+</body>
+</html>

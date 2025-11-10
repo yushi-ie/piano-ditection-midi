@@ -1,0 +1,6 @@
+flask
+mido>=1.2.9
+python-rtmidi
+matplotlib
+numpy
+pretty_midi

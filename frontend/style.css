@@ -1,0 +1,280 @@
+/* --- 基本スタイル & 変数定義 --- */
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --primary-color: #bb86fc;
+    --primary-variant-color: #3700b3;
+    --secondary-color: #03dac6;
+    --on-bg-color: #e0e0e0;
+    --on-surface-color: #ffffff;
+    --on-primary-color: #000000;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --success-color: #4caf50;
+    --error-color: #f44336;
+}
+
+body {
+    font-family: 'Noto Sans JP', 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--on-bg-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-weight: 700;
+    color: var(--on-surface-color);
+}
+
+header p {
+    color: var(--on-bg-color);
+    opacity: 0.7;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4em;
+    color: var(--on-surface-color);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin: 0 0 20px 0;
+}
+
+.num-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--on-primary-color);
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* --- レイアウト --- */
+.main-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 24px var(--shadow-color);
+    margin-bottom: 30px;
+}
+
+.card-content {
+    padding-top: 10px;
+}
+
+/* --- コンポーネント --- */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 0.9em;
+    color: var(--on-bg-color);
+    opacity: 0.8;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--on-surface-color);
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#record-btn {
+    background-color: var(--error-color);
+    color: var(--on-surface-color);
+    flex-grow: 1;
+}
+#record-btn:hover:not(:disabled) { background-color: #d32f2f; }
+
+#stop-btn {
+    background-color: #555;
+    color: var(--on-surface-color);
+    flex-grow: 1;
+}
+#stop-btn:hover:not(:disabled) { background-color: #666; }
+
+.icon-btn {
+    padding: 10px;
+    font-size: 1.2em;
+    min-width: 44px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--on-surface-color);
+}
+.icon-btn:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.2); }
+
+.sample-controls {
+    display: flex;
+    gap: 10px;
+}
+.sample-controls select { flex-grow: 1; }
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+#status {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#status-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #888;
+    transition: background-color 0.3s;
+}
+#status-icon.recording {
+    background-color: var(--error-color);
+    animation: pulse 1.5s infinite;
+}
+#status-icon.processing {
+    background-color: var(--primary-color);
+    animation: spin 1s infinite linear;
+    border-radius: 0; /* To make it spin like a square */
+}
+#status-icon.success {
+    background-color: var(--success-color);
+}
+
+/* --- 結果表示 --- */
+#result-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.2em;
+}
+
+#result-display {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.score-display {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+#score-value {
+    font-size: 4em;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+#score-label {
+    font-size: 1.2em;
+    color: var(--on-bg-color);
+    opacity: 0.8;
+}
+
+.result-controls {
+    text-align: center;
+}
+
+.result-stats h3, .result-image h3 {
+    font-size: 1.1em;
+    color: var(--on-surface-color);
+    margin-bottom: 10px;
+}
+
+#stats-content {
+    font-size: 0.9em;
+}
+#stats-content p {
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+}
+#stats-content p strong {
+    color: var(--on-bg-color);
+    opacity: 0.7;
+}
+
+.result-image img {
+    max-width: 100%;
+    border-radius: 8px;
+    background-color: #1a202c; /* Match image background */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- アニメーション --- */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(244, 67, 54, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}

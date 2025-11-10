@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDI 演奏評価アプリ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🎹 MIDI Performance Analyzer</h1>
+            <p>あなたの演奏を録音し、お手本と比較・評価します。</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- 左側：コントロールパネル -->
+            <div class="control-panel">
+                <div class="card">
+                    <h2><span class="num-circle">1</span>セットアップ</h2>
+                    <div class="card-content">
+                        <div class="setup-item">
+                            <label for="midi-inputs">MIDI入力デバイス</label>
+                            <select id="midi-inputs" disabled>
+                                <option>MIDIデバイスを検索中...</option>
+                            </select>
+                        </div>
+                        <div class="setup-item">
+                            <label for="sample-select">お手本</label>
+                            <div class="sample-controls">
+                                <select id="sample-select" disabled>
+                                    <option>読み込み中...</option>
+                                </select>
+                                <button id="play-sample-btn" class="icon-btn" disabled title="お手本を再生">🎵</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><span class="num-circle">2</span>レコーディング</h2>
+                    <div class="card-content">
+                        <div class="controls">
+                            <button id="record-btn" disabled>🔴 録音開始</button>
+                            <button id="stop-btn" disabled>⏹️ 録音停止 & 評価</button>
+                        </div>
+                        <div id="status">
+                            <div id="status-icon"></div>
+                            <span id="status-text">待機中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：結果表示 -->
+            <div class="result-panel">
+                <div class="card">
+                    <h2><span class="num-circle">3</span>評価結果</h2>
+                    <div id="result-placeholder" class="card-content">
+                        <p>ここに評価結果が表示されます。</p>
+                    </div>
+                    <div id="result-display" class="card-content hidden">
+                        <div class="score-display">
+                            <div id="score-value">0</div>
+                            <div id="score-label">総合点</div>
+                        </div>
+                        <div class="result-controls">
+                            <button id="play-user-btn" class="icon-btn" title="あなたの演奏を再生">🎹</button>
+                        </div>
+                        <div class="result-stats">
+                            <h3>詳細データ</h3>
+                            <div id="stats-content"></div>
+                        </div>
+                        <div class="result-image">
+                            <h3>ピアノロール</h3>
+                            <img id="heatmap-img" src="" alt="評価結果のピアノロール">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="navigation-link">
+        <a href="harmonics.html">倍音シミュレーションアプリへ</a>
+    </div>
+
+    <!-- 必要なライブラリをCDNから読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/webmidi@latest/dist/iife/webmidi.iife.js"></script>
+    <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+    <!-- 自作のスクリプトファイルを読み込み -->
+    <script src="script.js"></script>
+
+</body>
+</html>
